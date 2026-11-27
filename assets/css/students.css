@@ -1,0 +1,225 @@
+/* Student toolbar */
+
+.student-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+/* Search and filters */
+
+.filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.filter-group input,
+.filter-group select {
+    padding: 12px 15px;
+
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+
+    border-radius: 8px;
+    font-size: 14px;
+    color: #334155;
+}
+
+.filter-group input {
+    width: 250px;
+    max-width: 100%;
+}
+
+.filter-group input:focus,
+.filter-group select:focus {
+    outline: 2px solid #93c5fd;
+    border-color: #2563eb;
+}
+
+/* Primary button */
+
+.primary-btn {
+    display: inline-block;
+
+    background-color: #2563eb;
+    color: white;
+
+    padding: 13px 20px;
+    border: none;
+    border-radius: 8px;
+
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.primary-btn:hover {
+    background-color: #1d4ed8;
+}
+
+/* Action buttons */
+
+.action-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.action-buttons button {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+
+    font-size: 12px;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.view-btn {
+    background-color: #e0e7ff;
+    color: #3730a3;
+}
+
+.edit-btn {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.delete-btn {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
+
+.action-buttons button:disabled,
+.primary-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.preview-note {
+    margin-top: 20px;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Registration form */
+
+.student-form-card {
+    background-color: #ffffff;
+
+    padding: 30px;
+    border-radius: 12px;
+
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.06);
+}
+
+.student-form-card h2 {
+    color: #142c54;
+    margin-bottom: 25px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.form-group label {
+    display: block;
+
+    font-size: 14px;
+    font-weight: bold;
+    color: #334155;
+
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 13px 15px;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: 2px solid #93c5fd;
+    border-color: #2563eb;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+/* Form buttons */
+
+.form-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-top: 25px;
+}
+
+.secondary-btn {
+    display: inline-block;
+
+    background-color: #e2e8f0;
+    color: #334155;
+
+    padding: 13px 20px;
+
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+/* Responsive design */
+
+@media (max-width: 768px) {
+
+    .student-toolbar,
+    .filter-group {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+    }
+
+    .filter-group input,
+    .filter-group select {
+        width: 100%;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .student-form-card {
+        padding: 20px;
+    }
+
+    .primary-btn {
+        text-align: center;
+    }
+
+}

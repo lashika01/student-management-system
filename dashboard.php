@@ -1,4 +1,9 @@
 
+<?php
+$activePage = 'dashboard';
+$pageTitle = 'Dashboard';
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -22,38 +27,7 @@
 
         <!-- Sidebar -->
 
-        <aside class="sidebar">
-
-            <div class="brand">
-                <span>🎓</span>
-                <h2>EduManage</h2>
-            </div>
-
-            <p class="menu-title">MAIN MENU</p>
-
-            <nav class="navigation">
-
-                <a href="dashboard.php" class="active">
-                    🏠 Dashboard
-                </a>
-
-                <a href="#">👥 Students</a>
-
-                <a href="#">👨‍🏫 Teachers</a>
-
-                <a href="#">📚 Courses</a>
-
-                <a href="#">📅 Attendance</a>
-
-                <a href="#">📝 Marks</a>
-
-                <a href="#">⚙️ Settings</a>
-
-                <a href="login.php">🚪 Back to Login</a>
-
-            </nav>
-
-        </aside>
+        <?php include __DIR__ . '/includes/sidebar.php'; ?>
 
 
         <!-- Main Content -->
@@ -62,19 +36,7 @@
 
             <!-- Header -->
 
-            <header class="header">
-
-                <h2>Dashboard</h2>
-
-                <div class="admin-profile">
-
-                    <div class="avatar">A</div>
-
-                    <span>Admin</span>
-
-                </div>
-
-            </header>
+            <?php include __DIR__ . '/includes/header.php'; ?>
 
 
             <!-- Welcome Section -->
