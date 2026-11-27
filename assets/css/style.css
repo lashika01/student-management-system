@@ -1,0 +1,167 @@
+/* Reset browser default styles */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Page background */
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #eef2f7;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+}
+
+/* Login card */
+
+.login-container {
+    background-color: #ffffff;
+
+    width: 100%;
+    max-width: 420px;
+
+    padding: 40px;
+
+    border-radius: 18px;
+
+    box-shadow: 0 10px 40px rgba(15, 23, 42, 0.12);
+}
+
+/* Headings */
+
+.login-container h1 {
+    color: #142c54;
+    font-size: 34px;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.login-container h2 {
+    color: #334155;
+    font-size: 24px;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.login-container p {
+    color: #64748b;
+    font-size: 14px;
+    text-align: center;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+/* Form groups */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    color: #334155;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 13px 15px;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+
+    font-size: 15px;
+    outline: none;
+
+    transition: 0.3s;
+}
+
+.form-group input:focus {
+    border-color: #2563eb;
+
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* Login button */
+
+.login-container button {
+    width: 100%;
+    padding: 14px;
+
+    background-color: #2563eb;
+    color: white;
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.login-container button:hover {
+    background-color: #1d4ed8;
+}
+
+.login-container button:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
+}
+
+/* Demo message */
+
+.login-container form+p {
+    margin-top: 20px;
+    margin-bottom: 0;
+    font-size: 12px;
+}
+
+/* System logo */
+
+.logo {
+    width: 75px;
+    height: 75px;
+
+    background-color: #eaf1ff;
+
+    margin: 0 auto 20px;
+
+    border-radius: 18px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 40px;
+}
+
+/* Mobile responsive design */
+
+@media (max-width: 480px) {
+
+    .login-container {
+        padding: 25px;
+    }
+
+    .login-container h1 {
+        font-size: 28px;
+    }
+
+    .login-container h2 {
+        font-size: 21px;
+    }
+
+}
