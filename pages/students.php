@@ -101,6 +101,9 @@ $pageTitle = 'Student Management';
             <section class="table-section">
 
                 <h2>Student Records</h2>
+                <p id="studentCount" class="student-count">
+    Showing 3 of 3 students
+</p>
 
                 <div class="table-wrapper">
 
@@ -232,6 +235,9 @@ $pageTitle = 'Student Management';
                     </table>
 
                 </div>
+                <p id="noResults" class="no-results" hidden>
+    No students found. Try another name or course.
+</p>
 
                 <p class="preview-note">
                     Search, filters and record actions
@@ -248,6 +254,7 @@ $pageTitle = 'Student Management';
         </main>
 
     </div>
+    <script src="../assets/js/students.js"></script>
 
 </body>
 
