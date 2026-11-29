@@ -165,3 +165,38 @@ body {
     }
 
 }
+
+/* Password show and hide */
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 75px;
+}
+
+.login-container .password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+
+    transform: translateY(-50%);
+
+    width: auto;
+    padding: 6px 8px;
+
+    background: transparent;
+    color: #2563eb;
+
+    border: none;
+    font-size: 13px;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.login-container .password-toggle:hover {
+    background: transparent;
+    color: #142c54;
+}

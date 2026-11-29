@@ -1,3 +1,4 @@
+
 <?php
 $activePage = 'students';
 $pageTitle = 'Student Management';
@@ -27,9 +28,14 @@ $pageTitle = 'Student Management';
 
     <div class="dashboard-layout">
 
+        <!-- Sidebar -->
+
         <?php include __DIR__ . '/../includes/sidebar.php'; ?>
 
+
         <main class="main-content">
+
+            <!-- Header -->
 
             <?php include __DIR__ . '/../includes/header.php'; ?>
 
@@ -58,6 +64,8 @@ $pageTitle = 'Student Management';
 
                 <div class="filter-group">
 
+                    <!-- Search Input -->
+
                     <input
                         type="search"
                         id="searchInput"
@@ -65,10 +73,15 @@ $pageTitle = 'Student Management';
                         aria-label="Search students"
                     >
 
+
+                    <!-- Course Filter -->
+
                     <select id="courseFilter"
                             aria-label="Filter by course">
 
-                        <option value="">All Courses</option>
+                        <option value="">
+                            All Courses
+                        </option>
 
                         <option value="IT">
                             Information Technology
@@ -84,7 +97,21 @@ $pageTitle = 'Student Management';
 
                     </select>
 
+
+                    <!-- Reset Filters Button -->
+
+                    <button
+                        type="button"
+                        id="resetFilters"
+                        class="reset-btn"
+                    >
+                        ↻ Reset
+                    </button>
+
                 </div>
+
+
+                <!-- Add Student Button -->
 
                 <a href="add_student.php"
                    class="primary-btn">
@@ -101,9 +128,17 @@ $pageTitle = 'Student Management';
             <section class="table-section">
 
                 <h2>Student Records</h2>
-                <p id="studentCount" class="student-count">
-    Showing 3 of 3 students
-</p>
+
+
+                <!-- Student Count -->
+
+                <p id="studentCount"
+                   class="student-count">
+
+                    Showing 3 of 3 students
+
+                </p>
+
 
                 <div class="table-wrapper">
 
@@ -112,16 +147,25 @@ $pageTitle = 'Student Management';
                         <thead>
 
                             <tr>
+
                                 <th>Registration No.</th>
+
                                 <th>Full Name</th>
+
                                 <th>Email</th>
+
                                 <th>Course</th>
+
                                 <th>Actions</th>
+
                             </tr>
 
                         </thead>
 
                         <tbody>
+
+
+                            <!-- Student 01 -->
 
                             <tr data-course="IT">
 
@@ -137,18 +181,26 @@ $pageTitle = 'Student Management';
 
                                     <div class="action-buttons">
 
-                                        <button class="view-btn"
-                                                disabled>
+                                        <button
+                                            type="button"
+                                            class="view-btn"
+                                            disabled
+                                        >
                                             View
                                         </button>
 
-                                        <button class="edit-btn"
-                                                disabled>
+                                        <button
+                                            type="button"
+                                            class="edit-btn"
+                                            disabled
+                                        >
                                             Edit
                                         </button>
 
-                                        <button class="delete-btn"
-                                                disabled>
+                                        <button
+                                            type="button"
+                                            class="delete-btn"
+                                        >
                                             Delete
                                         </button>
 
@@ -158,6 +210,8 @@ $pageTitle = 'Student Management';
 
                             </tr>
 
+
+                            <!-- Student 02 -->
 
                             <tr data-course="SE">
 
@@ -173,18 +227,26 @@ $pageTitle = 'Student Management';
 
                                     <div class="action-buttons">
 
-                                        <button class="view-btn"
-                                                disabled>
+                                        <button
+                                            type="button"
+                                            class="view-btn"
+                                            disabled
+                                        >
                                             View
                                         </button>
 
-                                        <button class="edit-btn"
-                                                disabled>
+                                        <button
+                                            type="button"
+                                            class="edit-btn"
+                                            disabled
+                                        >
                                             Edit
                                         </button>
 
-                                        <button class="delete-btn"
-                                                disabled>
+                                        <button
+                                            type="button"
+                                            class="delete-btn"
+                                        >
                                             Delete
                                         </button>
 
@@ -194,6 +256,8 @@ $pageTitle = 'Student Management';
 
                             </tr>
 
+
+                            <!-- Student 03 -->
 
                             <tr data-course="CS">
 
@@ -209,18 +273,26 @@ $pageTitle = 'Student Management';
 
                                     <div class="action-buttons">
 
-                                        <button class="view-btn"
-                                                disabled>
+                                        <button
+                                            type="button"
+                                            class="view-btn"
+                                            disabled
+                                        >
                                             View
                                         </button>
 
-                                        <button class="edit-btn"
-                                                disabled>
+                                        <button
+                                            type="button"
+                                            class="edit-btn"
+                                            disabled
+                                        >
                                             Edit
                                         </button>
 
-                                        <button class="delete-btn"
-                                                disabled>
+                                        <button
+                                            type="button"
+                                            class="delete-btn"
+                                        >
                                             Delete
                                         </button>
 
@@ -235,25 +307,48 @@ $pageTitle = 'Student Management';
                     </table>
 
                 </div>
-                <p id="noResults" class="no-results" hidden>
-    No students found. Try another name or course.
-</p>
+
+
+                <!-- No Results Message -->
+
+                <p id="noResults"
+                   class="no-results"
+                   hidden>
+
+                    No students found.
+                    Try another name or course.
+
+                </p>
+
+
+                <!-- Preview Message -->
 
                 <p class="preview-note">
-                    Search, filters and record actions
-                    will be enabled in upcoming lessons.
+
+                    Sample data only.
+                    Database operations will be added later.
+
                 </p>
 
             </section>
 
+
+            <!-- Footer -->
+
             <footer class="footer">
+
                 &copy; 2026 EduManage.
                 All rights reserved.
+
             </footer>
 
         </main>
 
     </div>
+
+
+    <!-- JavaScript Connection -->
+
     <script src="../assets/js/students.js"></script>
 
 </body>

@@ -1,98 +1,253 @@
 
 // =======================================
-// EduManage - Student Search & Filter
+// EduManage - Student Management
 // =======================================
 
+document.addEventListener("DOMContentLoaded", function () {
 
-// Get HTML elements
+    // Get HTML elements
 
-const searchInput = document.getElementById("searchInput");
+    const searchInput =
+        document.getElementById("searchInput");
 
-const courseFilter = document.getElementById("courseFilter");
+    const courseFilter =
+        document.getElementById("courseFilter");
 
-const studentTable = document.getElementById("studentTable");
+    const studentTable =
+        document.getElementById("studentTable");
 
-const studentCount = document.getElementById("studentCount");
+    const studentCount =
+        document.getElementById("studentCount");
 
-const noResults = document.getElementById("noResults");
+    const noResults =
+        document.getElementById("noResults");
 
-
-// Get all student rows
-
-const rows = studentTable.querySelectorAll("tbody tr");
-
-
-// Main filter function
-
-function filterStudents() {
-
-    const searchValue = searchInput.value.toLowerCase().trim();
-
-    const selectedCourse = courseFilter.value;
-
-    let visibleCount = 0;
+    const resetFilters =
+        document.getElementById("resetFilters");
 
 
-    // Loop through student records
+    // Check required HTML elements
 
-    rows.forEach(function (row) {
+    if (!searchInput || !courseFilter || !studentTable) {
 
-        const rowText = row.textContent.toLowerCase();
+        console.error("Required student page elements are missing.");
 
-        const studentCourse = row.dataset.course;
+        return;
 
-
-        // Check search condition
-
-        const matchesSearch = rowText.includes(searchValue);
+    }
 
 
-        // Check course condition
+    // Get all student rows
 
-        const matchesCourse =
-            selectedCourse === "" ||
-            studentCourse === selectedCourse;
+    const rows =
+        studentTable.querySelectorAll("tbody tr");
 
 
-        // Apply both conditions
+    // =======================================
+    // 01. Search and Course Filter
+    // =======================================
 
-        if (matchesSearch && matchesCourse) {
+    function filterStudents() {
 
-            row.style.display = "";
+        const searchValue =
+            searchInput.value.toLowerCase().trim();
 
-            visibleCount++;
+        const selectedCourse = courseFilter.value;
 
-        } else {
+        let visibleCount = 0;
 
-            row.style.display = "none";
+
+        rows.forEach(function (row) {
+
+            const rowText =
+                row.textContent.toLowerCase();
+
+            const studentCourse =
+                row.dataset.course;
+
+
+            // Check search condition
+
+            const matchesSearch =
+                rowText.includes(searchValue);
+
+
+            // Check course condition
+
+            const matchesCourse =
+                selectedCourse === "" ||
+                studentCourse === selectedCourse;
+
+
+            // Show or hide records
+
+            if (matchesSearch && matchesCourse) {
+
+                row.style.display = "";
+
+                visibleCount++;
+
+            } else {
+
+                row.style.display = "none";
+
+            }
+
+        });
+
+
+        // Update student count
+
+        if (studentCount) {
+
+            studentCount.textContent =
+                `Showing ${visibleCount} of ${rows.length} students`;
 
         }
+
+
+        // Show no results message
+
+        if (noResults) {
+
+            noResults.hidden = visibleCount !== 0;
+
+        }
+
+    }
+
+
+    // Search event
+
+    searchInput.addEventListener(
+        "input",
+        filterStudents
+    );
+
+
+    // Course filter event
+
+    courseFilter.addEventListener(
+        "change",
+        filterStudents
+    );
+
+
+    // =======================================
+    // 02. Reset Search and Course Filter
+    // =======================================
+
+    if (resetFilters) {
+
+        resetFilters.addEventListener("click", function () {
+
+            searchInput.value = "";
+
+            courseFilter.value = "";
+
+            filterStudents();
+
+            console.log("Filters reset successfully!");
+
+        });
+
+    } else {
+
+        console.error("Reset button not found.");
+
+    }
+
+
+    // =======================================
+    // 03. Delete Confirmation - NEW FEATURE
+    // =======================================
+
+    const deleteButtons =
+        studentTable.querySelectorAll(".delete-btn");
+
+
+    deleteButtons.forEach(function (button) {
+
+        button.addEventListener("click", function () {
+
+            // Get selected student row
+
+            const row = button.closest("tr");
+
+
+            // Check student row
+
+            if (!row || row.cells.length < 2) {
+
+                console.error("Student information not found.");
+
+                return;
+
+            }
+
+
+            // Get registration number
+
+            const registrationNo =
+                row.cells[0].textContent.trim();
+
+
+            // Get student name
+
+            const studentName =
+                row.cells[1].textContent.trim();
+
+
+            // Show confirmation dialog
+
+            const confirmed = confirm(
+
+                "Are you sure you want to delete " +
+
+                studentName +
+
+                " (" + registrationNo + ")?"
+
+            );
+
+
+            // Check user's decision
+
+            if (confirmed) {
+
+                alert(
+
+                    "Delete confirmed for " +
+
+                    studentName +
+
+                    ". Database deletion is not enabled yet."
+
+                );
+
+                console.log(
+                    "Delete confirmed:",
+                    registrationNo
+                );
+
+            } else {
+
+                console.log(
+                    "Delete cancelled:",
+                    registrationNo
+                );
+
+            }
+
+        });
 
     });
 
 
-    // Update student count
+    // Initial page load
 
-    studentCount.textContent =
-        `Showing ${visibleCount} of ${rows.length} students`;
+    filterStudents();
 
+    console.log("Student management initialized.");
 
-    // Show message if no students found
-
-    noResults.hidden = visibleCount !== 0;
-
-}
-
-
-// Event listeners
-
-searchInput.addEventListener("input", filterStudents);
-
-courseFilter.addEventListener("change", filterStudents);
-
-
-// Initial page load
-
-filterStudents();
-
-console.log("Student search and filter initialized.");
+});
